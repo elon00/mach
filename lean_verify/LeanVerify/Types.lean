@@ -1,12 +1,9 @@
+-- Grounded in mach (contracts/LaunchpadToken.sol, contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def machUnitCostWei : Nat := 1
+def machMaxCap : Nat := 10000
+def machDecimals : Nat := 9
+inductive MachErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
